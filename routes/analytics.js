@@ -5,12 +5,6 @@ import { extractIP } from '../utils/ipUtils.js';
 
 const router = express.Router();
 
-// NOTE: /summary route has been moved to analyticsRoutes.js (authenticated route)
-// This old route is kept for backward compatibility with /by-ip and /anomalies
-// The new /summary route requires authentication and proper websiteId handling
-
-// GET /api/analytics/by-ip?ip=<ipAddress>
-// Returns analytics for a specific IP address
 router.get('/by-ip', async (req, res) => {
   try {
     let ip = req.query.ip;
@@ -23,8 +17,6 @@ router.get('/by-ip', async (req, res) => {
     const now = new Date();
     const tenSecondsAgo = new Date(now.getTime() - 10000);
 
-    // TODO: Filter by websiteId once tracking integration is complete
-    // Get recent requests for this IP (will filter by websiteId in future)
     const lastRequests = await RequestLog.find({ ip })
       .sort({ createdAt: -1 })
       .limit(50)
@@ -37,8 +29,7 @@ router.get('/by-ip', async (req, res) => {
       createdAt: { $gte: tenSecondsAgo }
     });
 
-    // TODO: Filter by websiteId once tracking integration is complete
-    // Check if IP is blocked (will filter by websiteId in future)
+
     const blockedIP = await BlockedIP.findOne({ ip });
     const isBlocked = !!blockedIP;
 
