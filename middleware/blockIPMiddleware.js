@@ -1,30 +1,17 @@
 import BlockedIP from '../models/BlockedIP.js';
 import { extractIP } from '../utils/ipUtils.js';
 
-/**
- * Middleware to check if the requesting IP is blocked
- * Returns 403 if IP is found in BlockedIP collection
- * Allows read-only dashboard routes to be accessed even when blocked
- */
+/
 const blockIPMiddleware = async (req, res, next) => {
   try {
-    // Extract and normalize IP address
     const ip = extractIP(req);
-
-    // Extract websiteId if provided (e.g., via header); otherwise null
     const websiteId = req.headers['x-website-id'] || null;
-
-    // If we don't know the website, fail open (do not block globally)
     if (!websiteId) {
       return next();
     }
-
-    // Check if IP is blocked for this website
     const blockedIP = await BlockedIP.findOne({ websiteId, ip });
 
     if (blockedIP) {
-      // Allow read-only dashboard routes even when blocked
-      // This allows users to see their blocked status and unblock themselves
       const allowedReadRoutes = [
         '/api/logs/recent',
         '/api/analytics/summary',
@@ -34,7 +21,7 @@ const blockIPMiddleware = async (req, res, next) => {
       ];
       
       const allowedWriteRoutes = [
-        '/api/ips/unblock'  // Allow users to unblock themselves
+        '/api/ips/unblock' 
       ];
       
       const isAllowedReadRoute = allowedReadRoutes.some(route => req.path.startsWith(route));
