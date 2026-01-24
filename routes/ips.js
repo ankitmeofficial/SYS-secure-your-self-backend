@@ -5,8 +5,7 @@ import { extractIP } from '../utils/ipUtils.js';
 
 const router = express.Router();
 
-// GET /api/ips/blocked
-// Get list of all blocked IPs (optionally filtered by websiteId)
+
 router.get('/blocked', async (req, res) => {
   try {
     const requestingIP = extractIP(req);
@@ -47,11 +46,7 @@ router.get('/blocked', async (req, res) => {
   }
 });
 
-// GET /api/ips/check
-// Check if an IP is blocked for the given website
-// Accepts:
-//   - Header: x-website-key (preferred)
-//   - Query: ?ip=<ipAddress> (if omitted, uses requesting IP)
+
 router.get('/check', async (req, res) => {
   try {
     const websiteKey = req.headers['x-website-key'] || req.query.websiteKey;
@@ -108,9 +103,7 @@ router.get('/check', async (req, res) => {
   }
 });
 
-// POST /api/ips/block
-// Manually block an IP address for a website
-// Body: { websiteId: "...", ip: "192.168.1.1", reason: "Manual block" }
+
 router.post('/block', async (req, res) => {
   try {
     const { websiteId, ip, reason } = req.body;
@@ -154,9 +147,7 @@ router.post('/block', async (req, res) => {
   }
 });
 
-// POST /api/ips/unblock
-// Unblock an IP address
-// Body: { websiteId: "...", ip: "192.168.1.1" }
+
 router.post('/unblock', async (req, res) => {
   try {
     const { websiteId, ip } = req.body;
