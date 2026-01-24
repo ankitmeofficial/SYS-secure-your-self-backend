@@ -3,9 +3,6 @@ import RequestLog from '../models/RequestLog.js';
 import BlockedIP from '../models/BlockedIP.js';
 import { generateWebsiteKey } from '../utils/generateWebsiteKey.js';
 
-/**
- * Create a new website for the logged-in user
- */
 export const createWebsite = async (req, res) => {
   try {
     const { name, url, mode } = req.body;
@@ -139,10 +136,7 @@ export const getMyWebsites = async (req, res) => {
   }
 };
 
-/**
- * Test integration status for a website
- * Checks if the website has sent any tracking requests in the last 10 minutes
- */
+
 export const testIntegration = async (req, res) => {
   try {
     const { websiteId } = req.params;
