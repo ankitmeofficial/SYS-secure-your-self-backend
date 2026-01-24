@@ -6,8 +6,7 @@ import verifyToken from '../middleware/verifyToken.js';
 
 const router = express.Router();
 
-// POST /api/auth/register
-// Register a new user
+
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -84,8 +83,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// POST /api/auth/login
-// Login user
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -146,11 +143,10 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// GET /api/auth/me
-// Get current user info (requires authentication)
+
 router.get('/me', verifyToken, async (req, res) => {
   try {
-    // User is already attached to req by verifyToken middleware
+
     res.json({
       success: true,
       user: {
