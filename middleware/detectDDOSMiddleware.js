@@ -2,11 +2,7 @@ import RequestLog from '../models/RequestLog.js';
 import BlockedIP from '../models/BlockedIP.js';
 import { extractIP } from '../utils/ipUtils.js';
 
-/**
- * Middleware to detect DDoS attacks
- * Checks if IP has made more than 20 requests in the last 20 seconds
- * If threshold exceeded, blocks the IP and returns 429
- */
+
 const detectDDOSMiddleware = async (req, res, next) => {
   try {
     // Extract and normalize IP address
@@ -23,9 +19,6 @@ const detectDDOSMiddleware = async (req, res, next) => {
     // Calculate time window (20 seconds ago)
     const WINDOW_MS = 20 * 1000;
     const windowStart = new Date(Date.now() - WINDOW_MS);
-
-    // Count requests from this IP in the last 10 seconds for this website
-    // NOTE: Currently using null websiteId - will filter by websiteId once tracking is implemented
     const requestCount = await RequestLog.countDocuments({
       websiteId,
       ip,
@@ -36,12 +29,8 @@ const detectDDOSMiddleware = async (req, res, next) => {
     const DDoS_THRESHOLD = 20;
 
     if (requestCount >= DDoS_THRESHOLD) {
-      // TODO: Use websiteId when tracking is implemented
-      // Check if already blocked (avoid duplicate entries) for this website
       const existingBlock = await BlockedIP.findOne({ websiteId, ip });
-      
       if (!existingBlock) {
-        // Block the IP for this website
         const blocked = await BlockedIP.create({
           websiteId,
           ip,
