@@ -1,14 +1,3 @@
-"""
-Python-based Anomaly Detection for Traffic Logs
-
-This module provides functionality to analyze request logs and detect anomalies
-using machine learning techniques. In the future, this can be extended with
-scikit-learn, IsolationForest, or other ML libraries for advanced anomaly detection.
-
-Usage:
-    python analyze_logs.py
-"""
-
 import json
 import csv
 from typing import List, Dict, Any
@@ -16,15 +5,7 @@ from datetime import datetime
 
 
 def load_logs_from_json(file_path: str) -> List[Dict[str, Any]]:
-    """
-    Load request logs from a JSON file.
-    
-    Args:
-        file_path: Path to the JSON file containing logs
-        
-    Returns:
-        List of log dictionaries
-    """
+
     try:
         with open(file_path, 'r') as f:
             logs = json.load(f)
@@ -38,15 +19,7 @@ def load_logs_from_json(file_path: str) -> List[Dict[str, Any]]:
 
 
 def load_logs_from_csv(file_path: str) -> List[Dict[str, Any]]:
-    """
-    Load request logs from a CSV file.
-    
-    Args:
-        file_path: Path to the CSV file containing logs
-        
-    Returns:
-        List of log dictionaries
-    """
+
     logs = []
     try:
         with open(file_path, 'r', newline='') as f:
@@ -62,38 +35,7 @@ def load_logs_from_csv(file_path: str) -> List[Dict[str, Any]]:
 
 
 def detect_anomalies(request_counts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Placeholder function for anomaly detection.
     
-    In the future, this function can be enhanced with:
-    - scikit-learn's IsolationForest for unsupervised anomaly detection
-    - Statistical methods (Z-score, IQR) for threshold-based detection
-    - Time series analysis for pattern recognition
-    - Deep learning models for complex pattern detection
-    
-    Args:
-        request_counts: List of dictionaries with request count data
-                       Expected format: [{'time': 'HH:MM', 'count': int, 'ip': str}, ...]
-        
-    Returns:
-        List of detected anomalies (currently empty, TODO: implement)
-    """
-    # TODO: Implement anomaly detection algorithm
-    # Example future implementation:
-    # 
-    # from sklearn.ensemble import IsolationForest
-    # import numpy as np
-    # 
-    # # Extract features (request counts, time patterns, etc.)
-    # features = np.array([[log['count']] for log in request_counts])
-    # 
-    # # Train Isolation Forest model
-    # model = IsolationForest(contamination=0.1, random_state=42)
-    # predictions = model.fit_predict(features)
-    # 
-    # # Return anomalies (where prediction == -1)
-    # anomalies = [request_counts[i] for i, pred in enumerate(predictions) if pred == -1]
-    # return anomalies
     
     print("TODO: Implement anomaly detection using scikit-learn/IsolationForest")
     print(f"Received {len(request_counts)} request count records")
