@@ -3,8 +3,6 @@ import RequestLog from '../models/RequestLog.js';
 
 const router = express.Router();
 
-// GET /api/logs/recent?limit=100
-// Get latest logs sorted by time descending
 router.get('/recent', async (req, res) => {
   try {
     const limit = parseInt(req.query.limit) || 100;
