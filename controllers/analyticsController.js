@@ -3,13 +3,6 @@ import BlockedIP from '../models/BlockedIP.js';
 import Website from '../models/Website.js';
 import mongoose from 'mongoose';
 
-/**
- * Helper function to verify user owns the website
- * @param {string} websiteId - Website ID to check
- * @param {string} userId - User ID from request
- * @returns {Promise<Object>} Website object if owned by user
- * @throws {Error} If website not found or not owned by user
- */
 const verifyWebsiteOwnership = async (websiteId, userId) => {
   if (!websiteId) {
     throw new Error('Website ID is required');
@@ -31,12 +24,6 @@ const verifyWebsiteOwnership = async (websiteId, userId) => {
   return website;
 };
 
-/**
- * GET /api/analytics/summary
- * Get aggregated analytics summary for a website
- * Requires: websiteId (query param)
- * Auth: Required (user must own website)
- */
 export const getSummary = async (req, res) => {
   try {
     const { websiteId } = req.query;
@@ -152,12 +139,7 @@ export const getSummary = async (req, res) => {
   }
 };
 
-/**
- * GET /api/analytics/recent-logs
- * Get recent request logs for a website
- * Requires: websiteId (query param), limit (optional, default 50)
- * Auth: Required (user must own website)
- */
+
 export const getRecentLogs = async (req, res) => {
   try {
     const { websiteId, limit = 50 } = req.query;
@@ -201,12 +183,7 @@ export const getRecentLogs = async (req, res) => {
   }
 };
 
-/**
- * GET /api/analytics/top-ips
- * Get top IPs by request count for a website
- * Requires: websiteId (query param), limit (optional, default 5)
- * Auth: Required (user must own website)
- */
+
 export const getTopIPs = async (req, res) => {
   try {
     const { websiteId, limit = 5 } = req.query;
@@ -273,12 +250,6 @@ export const getTopIPs = async (req, res) => {
   }
 };
 
-/**
- * GET /api/analytics/top-routes
- * Get top routes by request count for a website
- * Requires: websiteId (query param), limit (optional, default 5)
- * Auth: Required (user must own website)
- */
 export const getTopRoutes = async (req, res) => {
   try {
     const { websiteId, limit = 5 } = req.query;
