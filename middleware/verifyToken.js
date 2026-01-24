@@ -1,11 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-/**
- * Middleware to verify JWT token
- * Extracts token from Authorization header and verifies it
- * Adds user info to req.user if valid
- */
+
 const verifyToken = async (req, res, next) => {
   try {
     // Get token from Authorization header
