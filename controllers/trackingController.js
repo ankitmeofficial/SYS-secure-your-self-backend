@@ -3,62 +3,6 @@ import BlockedIP from '../models/BlockedIP.js';
 import Website from '../models/Website.js';
 import { validateTrackPayload } from '../utils/validateTrackPayload.js';
 
-/**
- * ============================================
- * TRACKING CONTROLLER
- * ============================================
- * 
- * This controller handles incoming tracking requests from external websites.
- * Each request must include a valid websiteKey in the x-website-key header.
- * 
- * === Example middleware for user websites ===
- * 
- * Users should add this middleware to their Express/Node.js applications:
- * 
- * ```javascript
- * app.use((req, res, next) => {
- *   // Send tracking request asynchronously (non-blocking)
- *   fetch("https://YOUR-SERVER-DOMAIN/api/track", {
- *     method: "POST",
- *     headers: {
- *       "Content-Type": "application/json",
- *       "x-website-key": "<THEIR_WEBSITE_KEY>"
- *     },
- *     body: JSON.stringify({
- *       ip: req.ip || req.connection.remoteAddress,
- *       route: req.originalUrl || req.url,
- *       method: req.method,
- *       userAgent: req.headers["user-agent"] || ""
- *     })
- *   }).catch(() => {
- *     // Silently fail - don't block user's request
- *   });
- *   next();
- * });
- * ```
- * 
- * For production, consider:
- * - Using a queue system (Redis/Bull) for better reliability
- * - Adding retry logic
- * - Batching requests
- * - Using environment variables for the tracking URL
- * 
- * ============================================
- */
-
-/**
- * Track a request from an external website
- * POST /api/track
- * 
- * Headers:
- *   x-website-key: string (required) - The unique website key
- * 
- * Body:
- *   ip: string (required) - Client IP address
- *   route: string (required) - Request route/path
- *   method: string (required) - HTTP method (GET, POST, etc.)
- *   userAgent: string (optional) - User agent string
- */
 export const trackRequest = async (req, res) => {
   try {
     // 1. Extract websiteKey from headers
